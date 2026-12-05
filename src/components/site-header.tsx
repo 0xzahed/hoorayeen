@@ -5,7 +5,6 @@ import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/lib/site";
 import { ShoppingBag } from "lucide-react";
-import { shopHref } from "@/lib/shop";
 import { useCart } from "./cart/cart-provider";
 import {
   CloseIcon,
@@ -15,6 +14,7 @@ import {
   StarIcon,
 } from "./icons";
 import { AnnouncementBar, headerLinkClass, ShopNav } from "./header-parts";
+import { MobileMenuNav } from "./mobile-menu-nav";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
@@ -225,48 +225,7 @@ export function SiteHeader() {
           </div>
 
           <div className="container-luxe flex flex-1 flex-col justify-between overflow-y-auto py-6">
-            <div>
-              <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted">
-                Quick shop
-              </p>
-              <div className="-mx-6 mb-5 mt-2.5 flex gap-1.5 overflow-x-auto px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
-                {(
-                  [
-                    "New in",
-                    "Bestsellers",
-                    "Shimmer abaya",
-                    "Printed kaftan",
-                    "Checks",
-                  ] as const
-                ).map((f) => (
-                  <Link
-                    key={f}
-                    href={shopHref(f)}
-                    onClick={() => setOpen(false)}
-                    className="inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-md bg-cream px-3 text-[12px] font-medium text-wine ring-1 ring-inset ring-wine/15 transition-colors active:bg-wine active:text-ivory"
-                  >
-                    {f}
-                  </Link>
-                ))}
-              </div>
-              <nav aria-label="Mobile" className="flex flex-col">
-                {nav.map((item, index) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className="group flex items-center justify-between border-b border-ink/10 py-3"
-                  >
-                    <span className="font-display text-[1.3rem] leading-none text-ink transition-colors group-hover:text-wine sm:text-[1.8rem]">
-                      {item.label}
-                    </span>
-                    <span className="text-[10px] uppercase tracking-[0.14em] text-muted">
-                      0{index + 1}
-                    </span>
-                  </Link>
-                ))}
-              </nav>
-            </div>
+            <MobileMenuNav onNavigate={() => setOpen(false)} />
 
             <div className="mt-8 flex flex-col gap-4">
               <Link

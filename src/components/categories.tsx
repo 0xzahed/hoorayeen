@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { countFor, shopHref, type ShopFilter } from "@/lib/shop";
 
-type Tile = {
+export type Tile = {
   label: string;
   image: string;
   href: string;
@@ -23,7 +23,7 @@ const tile = (
   tag,
 });
 
-const tiles: Tile[] = [
+export const categoryTiles: Tile[] = [
   tile("Shimmer Abaya", "/images/shimmer-champagne.jpg", "Shimmer abaya"),
   tile("Printed Kaftans", "/images/shop/jade-garden.jpg", "Printed kaftan"),
   tile("Checks", "/images/shop/navy-check.jpg", "Checks"),
@@ -53,7 +53,7 @@ export function Categories() {
             Shop by <em className="italic text-wine">category</em>
           </h2>
           <Link
-            href="/shop"
+            href="/categories"
             className="shrink-0 text-[10px] font-medium uppercase tracking-[0.12em] text-wine underline-offset-4 hover:underline"
           >
             View all
@@ -61,7 +61,7 @@ export function Categories() {
         </div>
 
         <ul className="-mx-6 mt-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:grid md:grid-cols-6 md:gap-5 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
-          {tiles.map((t) => (
+          {categoryTiles.map((t) => (
             <li key={t.label} className="w-[104px] shrink-0 snap-start md:w-auto">
               <Link
                 href={t.href}

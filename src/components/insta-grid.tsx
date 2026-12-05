@@ -15,18 +15,18 @@ export function InstaGrid() {
   return (
     <section aria-labelledby="insta-title" className="py-10 md:py-14">
       <div className="container-luxe">
-        <div className="flex items-end justify-between gap-4">
-          <h2 id="insta-title" className="display text-[clamp(1.9rem,4vw,2.8rem)] text-ink">
+        <div className="flex items-end justify-between gap-3">
+          <h2 id="insta-title" className="display min-w-0 text-[clamp(1.6rem,4vw,2.8rem)] text-ink">
             Follow <em className="italic text-wine">@hoorayeen_</em>
           </h2>
           <a
             href={site.instagram}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex shrink-0 items-center gap-2 rounded-md border border-wine/30 px-4 py-2.5 text-[10px] font-medium uppercase tracking-[0.12em] text-wine hover:bg-wine hover:text-ivory"
+            className="inline-flex shrink-0 items-center gap-2 rounded-md border border-wine/30 p-2.5 sm:px-4 text-[10px] font-medium uppercase tracking-[0.12em] text-wine hover:bg-wine hover:text-ivory"
           >
             <InstagramIcon className="size-3.5" />
-            Instagram
+            <span className="sr-only sm:not-sr-only">Instagram</span>
           </a>
         </div>
         <div className="mt-6 grid grid-cols-3 gap-2 md:grid-cols-6 md:gap-3">
