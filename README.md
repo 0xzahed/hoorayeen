@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hoorayeen
 
-## Getting Started
+An editorial website for **Hoorayeen**, a modest-wear label based in Dhaka, Bangladesh. The site presents the brand’s made-to-order dresses, customisation process, gifting, and community, and sends every order enquiry to Facebook or Messenger.
 
-First, run the development server:
+> “Elegance in modesty.”
+
+## Stack
+
+- Next.js 16.5 (App Router, Turbopack)
+- React 19
+- Tailwind CSS 4
+- TypeScript
+- `next/font` with Cormorant Garamond and Jost
+
+## Getting started
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm run build   # production build
+npm run start   # serve the production build
+npm run lint    # ESLint
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Set `NEXT_PUBLIC_SITE_URL` in the environment for production metadata, canonical URLs, `sitemap.xml`, and `robots.txt`:
 
-## Learn More
+```bash
+NEXT_PUBLIC_SITE_URL=https://hoorayeen.com
+```
 
-To learn more about Next.js, take a look at the following resources:
+If it is not set, the site falls back to `http://localhost:3000`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Design system
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+The palette is drawn from the Hoorayeen logo and packaging: warm ivory paper, deep wine, muted gold, and espresso.
 
-## Deploy on Vercel
+| Token | Hex | Use |
+| --- | --- | --- |
+| `ivory` | `#f8f3ea` | Page background |
+| `cream` | `#f1e8d9` | Alternating sections |
+| `sand` | `#e6d7c1` | Image backdrops, subtle rules |
+| `wine` | `#6e1f2a` | Primary brand colour, CTAs |
+| `wine-deep` | `#4b121a` | Hover states |
+| `gold` | `#b08d57` | Rules, stars, decorative accents |
+| `gold-soft` | `#d8c19b` | Gold on dark backgrounds |
+| `ink` | `#2a211e` | Body text |
+| `muted` | `#6f6058` | Secondary text |
+| `espresso` | `#211816` | Dark sections, footer |
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Type: **Cormorant Garamond** for display and editorial italics; **Jost** for navigation, labels, and body copy. Both are self-hosted by `next/font`.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Sections
+
+1. Announcement bar and sticky navigation, with a full-screen mobile menu.
+2. Editorial hero with the Azure Abaya and a rotating brand seal.
+3. Scrolling brand marquee.
+4. The edit: three made-to-order pieces.
+5. Our story: brand philosophy and values.
+6. Made to measure: four-step customisation process.
+7. Gifting: keepsake gift boxes and occasions.
+8. Community: Facebook/Instagram audience and links.
+9. Contact CTA, footer, sitemap, robots, and JSON-LD organisation metadata.
+
+Core content, products, and links live in `src/lib/site.ts`. Section-specific copy and layout live in `src/components/`.
+
+## Imagery
+
+Brand imagery is used from the Hoorayeen Facebook page:
+
+- `azure-abaya.jpg` — the Azure Abaya product photo
+- `gift-box.jpg` — Hoorayeen gift box
+- `kaftan-midnight.jpg`, `kaftan-rose.jpg` — kaftan product photos
+- `logo-full.png`, `logo-light.png`, `logo-mark.png` — logo assets derived from the brand logo
+- `og.jpg` — social share image composed from the brand assets
+
+The Facebook images were available only as compressed thumbnails, so they are intentionally used at modest display sizes. For a production launch, replace them with original high-resolution photography.
+
+The following images are **stock placeholders** from Pexels and should be replaced with Hoorayeen campaign photography:
+
+- `editorial.jpg` (source image) and `story-portrait.jpg` (4:5 crop used in Our Story)
+- `portrait.jpg` (close-up portrait)
+- `community.jpg` (four women in warm tones)
+- `fabric-swatches.jpg` (atelier fabric swatches)
+
+Update the corresponding `src` values in `src/lib/site.ts` and the section components when final photography is available.
+
+## Links
+
+- Facebook: <https://www.facebook.com/profile.php?id=61573631030498>
+- Messenger: <https://m.me/61573631030498>
+- Instagram: <https://www.instagram.com/hoorayeen_/>
+
+The site does not include a cart or checkout. Product and gift CTAs open the brand’s Facebook page, where orders are handled.
+
+## Notes
+
+- Animations respect `prefers-reduced-motion`.
+- The mobile menu locks body scroll, closes on Escape, and traps keyboard focus.
+- `sitemap.xml`, `robots.txt`, the app icon, and the Apple touch icon are generated by App Router metadata routes.
+- The default `favicon.ico` was removed so the brand `icon.png` is used.
