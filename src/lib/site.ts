@@ -15,11 +15,11 @@ export const site = {
 } as const;
 
 export const nav = [
-  { label: "Collection", href: "#collection" },
-  { label: "Our Story", href: "#story" },
-  { label: "Customise", href: "#customise" },
-  { label: "Gifting", href: "#gifting" },
-  { label: "Community", href: "#community" },
+  { label: "Shop all", href: "/shop" },
+  { label: "New in", href: "/shop?filter=New%20in" },
+  { label: "About", href: "/about" },
+  { label: "FAQ", href: "/faq" },
+  { label: "Contact", href: "/contact" },
 ] as const;
 
 export type Product = {

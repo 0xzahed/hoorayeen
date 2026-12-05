@@ -4,18 +4,22 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { nav, site } from "@/lib/site";
+import { ShoppingBag } from "lucide-react";
+import { shopHref } from "@/lib/shop";
+import { useCart } from "./cart/cart-provider";
 import {
-  ArrowUpRight,
   CloseIcon,
   FacebookIcon,
   InstagramIcon,
   MenuIcon,
   StarIcon,
 } from "./icons";
+import { AnnouncementBar, headerLinkClass, ShopNav } from "./header-parts";
 
 export function SiteHeader() {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { count, openDrawer } = useCart();
   const menuRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -71,24 +75,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <div className="bg-wine text-ivory">
-        <div className="container-luxe flex min-h-9 items-center justify-center gap-3 py-2 text-center text-[9px] font-medium uppercase tracking-[0.22em] sm:text-[10px]">
-          <span className="hidden h-1 w-1 rounded-full bg-gold-soft sm:block" />
-          <span>Made with care in Dhaka</span>
-          <span className="h-1 w-1 rounded-full bg-gold-soft" />
-          <span className="hidden sm:inline">Custom sizing available</span>
-          <span className="hidden h-1 w-1 rounded-full bg-gold-soft sm:block" />
-          <a
-            href={site.facebook}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden items-center gap-1 underline-offset-4 hover:underline md:inline-flex"
-          >
-            Order on Facebook
-            <ArrowUpRight className="size-3" />
-          </a>
-        </div>
-      </div>
+      <AnnouncementBar />
 
       <header
         className={`sticky top-0 z-50 border-b backdrop-blur-xl transition-all duration-500 ${
@@ -97,10 +84,28 @@ export function SiteHeader() {
             : "border-ink/5 bg-ivory/85"
         }`}
       >
-        <div className="container-luxe flex h-[74px] items-center justify-between gap-6 md:h-[84px]">
+        <div
+          className={`container-luxe grid grid-cols-[1fr_auto_1fr] items-center gap-4 transition-[height] duration-500 ${
+            scrolled ? "h-[64px]" : "h-[74px] md:h-[88px]"
+          }`}
+        >
+          <div className="flex items-center">
+            <button
+              type="button"
+              onClick={() => setOpen(true)}
+              className="grid size-10 place-items-center rounded-md border border-ink/15 text-ink transition-colors hover:border-wine hover:text-wine lg:hidden"
+              aria-label="Open menu"
+              aria-expanded={open}
+              aria-controls="mobile-menu"
+            >
+              <MenuIcon className="size-5" />
+            </button>
+            <ShopNav />
+          </div>
+
           <Link
             href="/"
-            className="group flex items-center gap-3"
+            className="group flex flex-col items-center"
             aria-label="Hoorayeen home"
           >
             <Image
@@ -108,50 +113,76 @@ export function SiteHeader() {
               alt=""
               width={272}
               height={133}
-              className="h-9 w-auto transition-transform duration-500 group-hover:scale-[1.03] md:h-10"
+              className={`w-auto transition-all duration-500 group-hover:scale-[1.03] ${
+                scrolled ? "h-7" : "h-8 md:h-10"
+              }`}
               priority
             />
-            <span className="block font-display text-[15px] font-medium uppercase leading-none tracking-[0.2em] text-wine sm:text-[19px] sm:tracking-[0.24em]">
+            <span
+              className={`block font-display font-medium uppercase leading-none text-wine transition-all duration-500 ${
+                scrolled
+                  ? "mt-1 text-[11px] tracking-[0.14em]"
+                  : "mt-1.5 text-[12px] tracking-[0.14em] md:text-[14px] md:tracking-[0.14em]"
+              }`}
+            >
               Hoorayeen
             </span>
           </Link>
 
-          <nav
-            aria-label="Primary"
-            className="hidden items-center gap-6 lg:flex xl:gap-8"
-          >
-            {nav.map((item) => (
-              <a
-                key={item.href}
-                href={item.href}
-                className="whitespace-nowrap text-[10px] font-medium uppercase tracking-[0.2em] text-ink/65 transition-colors duration-300 hover:text-wine"
-              >
-                {item.label}
-              </a>
-            ))}
-          </nav>
-
-          <div className="flex items-center gap-2.5">
-            <a
-              href={site.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hidden items-center gap-2 whitespace-nowrap rounded-full bg-wine px-5 py-3 text-[9px] font-medium uppercase tracking-[0.18em] text-ivory transition-colors duration-300 hover:bg-wine-deep md:inline-flex lg:hidden xl:inline-flex"
+          <div className="flex items-center justify-end gap-6">
+            <nav
+              aria-label="Primary"
+              className="hidden items-center gap-6 xl:flex"
             >
-              <FacebookIcon className="size-3.5" />
-              Order on Facebook
-              <ArrowUpRight className="size-3" />
-            </a>
+              {nav
+                .filter(
+                  (item) => item.href === "/about" || item.href === "/contact",
+                )
+                .map((item) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    className={headerLinkClass}
+                  >
+                    {item.label}
+                  </Link>
+                ))}
+            </nav>
+
+            <div className="hidden items-center gap-1 text-ink/70 md:flex">
+              <a
+                href={site.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Hoorayeen on Instagram"
+                className="grid size-9 place-items-center rounded-full transition-colors hover:bg-cream hover:text-wine"
+              >
+                <InstagramIcon className="size-4" />
+              </a>
+              <a
+                href={site.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Hoorayeen on Facebook"
+                className="grid size-9 place-items-center rounded-full transition-colors hover:bg-cream hover:text-wine"
+              >
+                <FacebookIcon className="size-4" />
+              </a>
+            </div>
 
             <button
               type="button"
-              onClick={() => setOpen(true)}
-              className="grid size-11 place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:border-wine hover:text-wine lg:hidden"
-              aria-label="Open menu"
-              aria-expanded={open}
-              aria-controls="mobile-menu"
+              onClick={openDrawer}
+              aria-label={`Open cart, ${count} item${count === 1 ? "" : "s"}`}
+              className="relative inline-flex size-10 items-center justify-center gap-2 whitespace-nowrap rounded-md bg-wine sm:size-auto sm:p-3 text-[10px] font-medium uppercase tracking-[0.12em] text-ivory transition-colors duration-300 hover:bg-wine-deep sm:px-4"
             >
-              <MenuIcon className="size-5" />
+              <ShoppingBag className="size-4" />
+              <span className="hidden sm:inline">Cart</span>
+              {count > 0 && (
+                <span className="absolute -right-1.5 -top-1.5 grid h-5 min-w-5 place-items-center rounded-full bg-gold-soft px-1 text-[10px] font-semibold tracking-normal tabular-nums text-espresso ring-2 ring-ivory sm:static sm:ring-0">
+                  {count}
+                </span>
+              )}
             </button>
           </div>
         </div>
@@ -179,71 +210,95 @@ export function SiteHeader() {
                 height={133}
                 className="h-9 w-auto"
               />
-              <span className="font-display text-lg uppercase tracking-[0.22em] text-wine">
+              <span className="font-display text-lg uppercase tracking-[0.14em] text-wine">
                 Hoorayeen
               </span>
             </Link>
             <button
               type="button"
               onClick={() => setOpen(false)}
-              className="grid size-11 place-items-center rounded-full border border-ink/15 text-ink transition-colors hover:border-wine hover:text-wine"
+              className="grid size-10 place-items-center rounded-md border border-ink/15 text-ink transition-colors hover:border-wine hover:text-wine"
               aria-label="Close menu"
             >
               <CloseIcon className="size-5" />
             </button>
           </div>
 
-          <div className="container-luxe flex flex-1 flex-col justify-between overflow-y-auto py-10">
-            <nav aria-label="Mobile" className="flex flex-col">
-              {nav.map((item, index) => (
-                <a
-                  key={item.href}
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="group flex items-baseline justify-between border-b border-ink/10 py-4"
-                >
-                  <span className="font-display text-[clamp(2.2rem,7vw,3.5rem)] leading-none text-ink transition-colors group-hover:text-wine">
-                    {item.label}
-                  </span>
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-muted">
-                    0{index + 1}
-                  </span>
-                </a>
-              ))}
-            </nav>
+          <div className="container-luxe flex flex-1 flex-col justify-between overflow-y-auto py-6">
+            <div>
+              <p className="text-[10px] font-medium uppercase tracking-[0.14em] text-muted">
+                Quick shop
+              </p>
+              <div className="-mx-6 mb-5 mt-2.5 flex gap-1.5 overflow-x-auto px-6 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+                {(
+                  [
+                    "New in",
+                    "Bestsellers",
+                    "Shimmer abaya",
+                    "Printed kaftan",
+                    "Checks",
+                  ] as const
+                ).map((f) => (
+                  <Link
+                    key={f}
+                    href={shopHref(f)}
+                    onClick={() => setOpen(false)}
+                    className="inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-md bg-cream px-3 text-[12px] font-medium text-wine ring-1 ring-inset ring-wine/15 transition-colors active:bg-wine active:text-ivory"
+                  >
+                    {f}
+                  </Link>
+                ))}
+              </div>
+              <nav aria-label="Mobile" className="flex flex-col">
+                {nav.map((item, index) => (
+                  <Link
+                    key={item.href}
+                    href={item.href}
+                    onClick={() => setOpen(false)}
+                    className="group flex items-center justify-between border-b border-ink/10 py-3"
+                  >
+                    <span className="font-display text-[1.3rem] leading-none text-ink transition-colors group-hover:text-wine sm:text-[1.8rem]">
+                      {item.label}
+                    </span>
+                    <span className="text-[10px] uppercase tracking-[0.14em] text-muted">
+                      0{index + 1}
+                    </span>
+                  </Link>
+                ))}
+              </nav>
+            </div>
 
-            <div className="mt-12 flex flex-col gap-6">
-              <a
-                href={site.messenger}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center justify-between rounded-full bg-wine px-6 py-4 text-[10px] uppercase tracking-[0.2em] text-ivory"
+            <div className="mt-8 flex flex-col gap-4">
+              <Link
+                href="/shop"
+                onClick={() => setOpen(false)}
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md bg-wine px-6 text-[11px] font-medium uppercase tracking-[0.12em] text-ivory active:bg-wine-deep"
               >
-                Start a conversation
-                <ArrowUpRight className="size-4" />
-              </a>
-              <div className="flex items-center justify-between border-t border-ink/10 pt-6">
-                <div className="flex items-center gap-5 text-ink/70">
+                <ShoppingBag className="size-4" strokeWidth={1.75} />
+                Shop all products
+              </Link>
+              <div className="flex items-center justify-between border-t border-ink/10 pt-4">
+                <div className="flex items-center gap-2 text-ink/70">
                   <a
                     href={site.facebook}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Hoorayeen on Facebook"
-                    className="transition-colors hover:text-wine"
+                    className="grid size-9 place-items-center rounded-md border border-ink/15 transition-colors hover:border-wine hover:text-wine"
                   >
-                    <FacebookIcon className="size-5" />
+                    <FacebookIcon className="size-4" />
                   </a>
                   <a
                     href={site.instagram}
                     target="_blank"
                     rel="noopener noreferrer"
                     aria-label="Hoorayeen on Instagram"
-                    className="transition-colors hover:text-wine"
+                    className="grid size-9 place-items-center rounded-md border border-ink/15 transition-colors hover:border-wine hover:text-wine"
                   >
-                    <InstagramIcon className="size-5" />
+                    <InstagramIcon className="size-4" />
                   </a>
                 </div>
-                <p className="flex items-center gap-2 text-[9px] uppercase tracking-[0.18em] text-muted">
+                <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.12em] text-muted">
                   <StarIcon className="size-3 text-gold" />
                   Dhaka, Bangladesh
                 </p>

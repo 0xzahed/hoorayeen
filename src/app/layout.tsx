@@ -1,20 +1,25 @@
 import type { Metadata, Viewport } from "next";
-import { Cormorant_Garamond, Jost } from "next/font/google";
+import { DM_Sans, DM_Serif_Display } from "next/font/google";
+import { CartDrawer } from "@/components/cart/cart-drawer";
+import { CartProvider } from "@/components/cart/cart-provider";
+import { MobileBottomNav } from "@/components/mobile-bottom-nav";
+import { SiteFooter } from "@/components/site-footer";
+import { SiteHeader } from "@/components/site-header";
 import { SITE_URL, site } from "@/lib/site";
 import "./globals.css";
 
-const display = Cormorant_Garamond({
-  variable: "--font-cormorant",
+const display = DM_Serif_Display({
+  variable: "--font-display-face",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: "400",
   style: ["normal", "italic"],
   display: "swap",
 });
 
-const sans = Jost({
-  variable: "--font-jost",
+const sans = DM_Sans({
+  variable: "--font-body-face",
   subsets: ["latin"],
-  weight: ["300", "400", "500", "600"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
@@ -88,7 +93,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${display.variable} ${sans.variable} h-full antialiased`}
     >
-      <body id="top" className="flex min-h-full flex-col bg-ivory text-ink">
+      <body id="top" className="flex min-h-full flex-col bg-ivory pb-[calc(60px+env(safe-area-inset-bottom))] text-ink lg:pb-0">
         <script
           dangerouslySetInnerHTML={{
             __html: `document.documentElement.classList.add('js')`,
@@ -98,7 +103,18 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
-        {children}
+        <CartProvider>
+          <a href="#main" className="skip-link">
+            Skip to content
+          </a>
+          <SiteHeader />
+          <main id="main" className="flex-1">
+            {children}
+          </main>
+          <SiteFooter />
+          <MobileBottomNav />
+          <CartDrawer />
+        </CartProvider>
       </body>
     </html>
   );

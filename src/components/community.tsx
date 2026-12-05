@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
-import { ArrowUpRight, InstagramIcon } from "./icons";
+import { InstagramIcon } from "./icons";
 import { Reveal } from "./reveal";
 
 const stats = [
@@ -13,7 +13,7 @@ export function Community() {
   return (
     <section
       id="community"
-      className="scroll-mt-28 border-y border-ink/5 bg-cream py-20 md:py-28"
+      className="scroll-mt-28 border-y border-ink/5 bg-cream py-10 md:py-14"
       aria-labelledby="community-title"
     >
       <div className="container-luxe grid gap-16 lg:grid-cols-12 lg:items-center lg:gap-20">
@@ -48,14 +48,13 @@ export function Community() {
                 <InstagramIcon className="size-5" />
               </span>
               <span className="min-w-0 flex-1">
-                <span className="block text-[8px] uppercase tracking-[0.2em] text-wine/70">
+                <span className="block text-[10px] uppercase tracking-[0.14em] text-wine/70">
                   Follow along
                 </span>
                 <span className="mt-0.5 block font-display text-xl leading-none text-ink">
                   @hoorayeen_
                 </span>
               </span>
-              <ArrowUpRight className="size-4 shrink-0 text-wine transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
           </div>
         </Reveal>
@@ -82,7 +81,7 @@ export function Community() {
                 <p className="font-display text-[clamp(1.8rem,4vw,2.6rem)] leading-none text-wine">
                   {stat.value}
                 </p>
-                <p className="mt-2 max-w-[11ch] text-[8px] uppercase leading-relaxed tracking-[0.16em] text-muted">
+                <p className="mt-2 max-w-[11ch] text-[10px] uppercase leading-relaxed tracking-[0.12em] text-muted">
                   {stat.label}
                 </p>
               </div>
@@ -94,17 +93,16 @@ export function Community() {
               href={site.instagram}
               target="_blank"
               rel="noopener noreferrer"
-              className="group inline-flex items-center gap-3 rounded-full border border-wine/30 px-6 py-3.5 text-[10px] font-medium uppercase tracking-[0.2em] text-wine transition-colors duration-300 hover:border-wine hover:bg-wine hover:text-ivory"
+              className="group inline-flex items-center gap-3 rounded-md border border-wine/30 px-6 py-3.5 text-[10px] font-medium uppercase tracking-[0.14em] text-wine transition-colors duration-300 hover:border-wine hover:bg-wine hover:text-ivory"
             >
               <InstagramIcon className="size-4" />
               Follow the journal
-              <ArrowUpRight className="size-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
             </a>
             <a
               href={site.facebook}
               target="_blank"
               rel="noopener noreferrer"
-              className="link-underline text-[9px] font-medium uppercase tracking-[0.2em] text-ink/60 transition-colors hover:text-wine"
+              className="link-underline text-[10px] font-medium uppercase tracking-[0.14em] text-ink/60 transition-colors hover:text-wine"
             >
               Join us on Facebook
             </a>

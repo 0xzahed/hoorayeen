@@ -1,6 +1,6 @@
+import Link from "next/link";
 import Image from "next/image";
-import { site } from "@/lib/site";
-import { ArrowUpRight, StarIcon } from "./icons";
+import { StarIcon } from "./icons";
 import { Reveal } from "./reveal";
 
 const occasions = [
@@ -14,7 +14,7 @@ export function Gifting() {
   return (
     <section
       id="gifting"
-      className="scroll-mt-28 py-20 md:py-28"
+      className="scroll-mt-28 py-10 md:py-14"
       aria-labelledby="gifting-title"
     >
       <div className="container-luxe grid gap-14 lg:grid-cols-12 lg:items-center lg:gap-16">
@@ -43,7 +43,7 @@ export function Gifting() {
                 <StarIcon className="size-3.5" />
               </span>
               <div>
-                <p className="text-[8px] uppercase tracking-[0.2em] text-wine/70">
+                <p className="text-[10px] uppercase tracking-[0.14em] text-wine/70">
                   Gift-ready
                 </p>
                 <p className="font-display text-lg leading-tight text-ink">
@@ -82,16 +82,13 @@ export function Gifting() {
           </ul>
 
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <a
-              href={site.facebook}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-3 rounded-full bg-wine px-6 py-4 text-[10px] font-medium uppercase tracking-[0.2em] text-ivory transition-colors duration-300 hover:bg-wine-deep"
+            <Link
+              href="/contact"
+              className="group inline-flex items-center gap-3 rounded-md bg-wine px-6 py-4 text-[10px] font-medium uppercase tracking-[0.14em] text-ivory transition-colors duration-300 hover:bg-wine-deep"
             >
               Create a gift box
-              <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-            <p className="text-[9px] uppercase tracking-[0.16em] text-muted">
+            </Link>
+            <p className="text-[10px] uppercase tracking-[0.12em] text-muted">
               Personal notes included
             </p>
           </div>

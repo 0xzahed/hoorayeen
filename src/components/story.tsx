@@ -1,13 +1,13 @@
 import Image from "next/image";
 import { values } from "@/lib/site";
-import { ArrowUpRight, StarIcon } from "./icons";
+import { StarIcon } from "./icons";
 import { Reveal } from "./reveal";
 
 export function Story() {
   return (
     <section
       id="story"
-      className="scroll-mt-28 border-y border-ink/5 bg-cream py-20 md:py-28"
+      className="scroll-mt-28 border-y border-ink/5 bg-cream py-10 md:py-14"
       aria-labelledby="story-title"
     >
       <div className="container-luxe grid gap-16 lg:grid-cols-12 lg:gap-20">
@@ -42,7 +42,7 @@ export function Story() {
             </div>
 
             <div className="absolute -left-3 top-6 hidden bg-ivory/95 px-4 py-3 backdrop-blur sm:block">
-              <p className="flex items-center gap-2 text-[8px] uppercase tracking-[0.2em] text-wine">
+              <p className="flex items-center gap-2 text-[10px] uppercase tracking-[0.14em] text-wine">
                 <StarIcon className="size-3 text-gold" />
                 Designed in Dhaka
               </p>
@@ -102,10 +102,9 @@ export function Story() {
 
           <a
             href="#customise"
-            className="link-underline mt-6 inline-flex items-center gap-2 text-[9px] font-medium uppercase tracking-[0.2em] text-ink/70 transition-colors hover:text-wine"
+            className="link-underline mt-6 inline-flex items-center gap-2 text-[10px] font-medium uppercase tracking-[0.14em] text-ink/70 transition-colors hover:text-wine"
           >
             How customisation works
-            <ArrowUpRight className="size-3.5" />
           </a>
         </Reveal>
       </div>

@@ -10,7 +10,7 @@ An editorial website for **Hoorayeen**, a modest-wear label based in Dhaka, Bang
 - React 19
 - Tailwind CSS 4
 - TypeScript
-- `next/font` with Cormorant Garamond and Jost
+- `next/font` with DM Serif Display and DM Sans
 
 ## Getting started
 
@@ -52,7 +52,7 @@ The palette is drawn from the Hoorayeen logo and packaging: warm ivory paper, de
 | `muted` | `#6f6058` | Secondary text |
 | `espresso` | `#211816` | Dark sections, footer |
 
-Type: **Cormorant Garamond** for display and editorial italics; **Jost** for navigation, labels, and body copy. Both are self-hosted by `next/font`.
+Type: **DM Serif Display** for display and editorial italics; **DM Sans** for navigation, labels, prices, and body copy. Both are self-hosted by `next/font`.
 
 ## Sections
 

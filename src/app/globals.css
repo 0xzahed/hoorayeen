@@ -12,8 +12,8 @@
   --color-gold-soft: #d8c19b;
   --color-blush: #d9b8a8;
   --color-espresso: #211816;
-  --font-display: var(--font-cormorant);
-  --font-sans: var(--font-jost);
+  --font-display: var(--font-display-face);
+  --font-sans: var(--font-body-face);
 }
 
 :root {
@@ -88,8 +88,8 @@ img {
 .display {
   font-family: var(--font-display), Georgia, "Times New Roman", serif;
   font-weight: 400;
-  letter-spacing: -0.025em;
-  line-height: 0.98;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
 }
 
 .eyebrow {
@@ -98,7 +98,7 @@ img {
   gap: 0.75rem;
   font-size: 0.68rem;
   font-weight: 500;
-  letter-spacing: 0.24em;
+  letter-spacing: 0.16em;
   line-height: 1;
   text-transform: uppercase;
 }
@@ -347,5 +347,17 @@ img {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* Flash-sale countdown digit flip */
+@keyframes tick {
+  from {
+    transform: translateY(-4px);
+    opacity: 0.4;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
   }
 }

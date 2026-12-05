@@ -1,32 +1,55 @@
-import { Collection } from "@/components/collection";
-import { Community } from "@/components/community";
-import { ContactCta } from "@/components/contact-cta";
-import { Customise } from "@/components/customise";
-import { Gifting } from "@/components/gifting";
+import { Categories } from "@/components/categories";
+import { DeliveryBanner } from "@/components/delivery-banner";
+import { FlashSale } from "@/components/flash-sale";
 import { Hero } from "@/components/hero";
-import { Marquee } from "@/components/marquee";
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
-import { Story } from "@/components/story";
+import { InstaGrid } from "@/components/insta-grid";
+import { ProductRow } from "@/components/product-row";
+import { ProductTabs } from "@/components/product-tabs";
+import { PromoBanners } from "@/components/promo-banners";
+import { RecentlyViewed } from "@/components/recently-viewed";
+import { Reviews } from "@/components/reviews";
+import { UspStrip } from "@/components/usp-strip";
+import { shopProducts } from "@/lib/shop";
+
+const byId = (ids: string[]) =>
+  ids.map((id) => shopProducts.find((p) => p.id === id)!);
 
 export default function Home() {
   return (
     <>
-      <a href="#main" className="skip-link">
-        Skip to content
-      </a>
-      <SiteHeader />
-      <main id="main" className="flex-1">
-        <Hero />
-        <Marquee />
-        <Collection />
-        <Story />
-        <Customise />
-        <Gifting />
-        <Community />
-        <ContactCta />
-      </main>
-      <SiteFooter />
+      <Hero />
+      <UspStrip />
+      <Categories />
+      <FlashSale />
+      <ProductTabs />
+      <PromoBanners />
+      <DeliveryBanner />
+      <ProductRow
+        id="kaftans"
+        eyebrow="Printed kaftans"
+        title={
+          <>
+            Prints to <em className="italic text-wine">live in.</em>
+          </>
+        }
+        products={byId(["cherry-blossom", "rose-patchwork", "pink-petal", "autumn-leaf"])}
+        viewAll={{ filter: "Printed kaftan", label: "View all" }}
+      />
+      <ProductRow
+        id="checks"
+        tone="cream"
+        eyebrow="Everyday checks"
+        title={
+          <>
+            Quietly <em className="italic text-wine">classic.</em>
+          </>
+        }
+        products={byId(["navy-check", "sand-check", "sage-check", "lilac-check"])}
+        viewAll={{ filter: "Checks", label: "View all" }}
+      />
+      <RecentlyViewed />
+      <Reviews />
+      <InstaGrid />
     </>
   );
 }

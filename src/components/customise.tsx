@@ -1,6 +1,7 @@
+import Link from "next/link";
 import Image from "next/image";
-import { customSteps, site } from "@/lib/site";
-import { ArrowUpRight } from "./icons";
+import { customSteps } from "@/lib/site";
+
 import { Reveal } from "./reveal";
 
 export function Customise() {
@@ -39,7 +40,7 @@ export function Customise() {
                 <p className="font-display text-xl italic leading-snug text-ivory/95">
                   “Your piece begins with your measurements.”
                 </p>
-                <p className="mt-2 text-[8px] uppercase tracking-[0.22em] text-gold-soft/80">
+                <p className="mt-2 text-[10px] uppercase tracking-[0.14em] text-gold-soft/80">
                   The Hoorayeen atelier
                 </p>
               </div>
@@ -88,16 +89,13 @@ export function Customise() {
           </div>
 
           <Reveal className="mt-12 flex flex-wrap items-center gap-x-7 gap-y-4">
-            <a
-              href={site.messenger}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="group inline-flex items-center gap-3 rounded-full bg-ivory px-6 py-4 text-[10px] font-medium uppercase tracking-[0.2em] text-wine transition-colors duration-300 hover:bg-gold-soft"
+            <Link
+              href="/shop"
+              className="group inline-flex items-center gap-3 rounded-md bg-ivory px-6 py-4 text-[10px] font-medium uppercase tracking-[0.14em] text-wine transition-colors duration-300 hover:bg-gold-soft"
             >
-              Start your custom piece
-              <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-            </a>
-            <p className="text-[9px] uppercase tracking-[0.18em] text-ivory/60">
+              Choose a piece, pick “Custom”
+            </Link>
+            <p className="text-[10px] uppercase tracking-[0.12em] text-ivory/60">
               Sleeves · Length · Pockets · Finish
             </p>
           </Reveal>
