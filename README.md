@@ -35,6 +35,18 @@ NEXT_PUBLIC_SITE_URL=https://hoorayeen.com
 
 If it is not set, the site falls back to `http://localhost:3000`.
 
+## Deployment
+
+The site is hosted on Vercel at https://hoorayeen.vercel.app and deploys
+automatically from GitHub (`0xzahed/hoorayeen`):
+
+- Push to `main`: production deploy to hoorayeen.vercel.app.
+- Push any other branch or open a pull request: preview deploy with its
+  own URL, posted on the pull request.
+
+Run `npm run lint` and `npm run build` before pushing; a failing build is
+not deployed and production keeps the last good version.
+
 ## Design system
 
 The palette is drawn from the Hoorayeen logo and packaging: warm ivory paper, deep wine, muted gold, and espresso.
