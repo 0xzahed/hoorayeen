@@ -2,6 +2,8 @@ import type { Metadata, Viewport } from "next";
 import { DM_Sans, DM_Serif_Display } from "next/font/google";
 import { CartDrawer } from "@/components/cart/cart-drawer";
 import { CartProvider } from "@/components/cart/cart-provider";
+import { ChatProvider } from "@/components/chat/chat-provider";
+import { ChatWidget } from "@/components/chat/chat-widget";
 import { MobileBottomNav } from "@/components/mobile-bottom-nav";
 import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
@@ -93,7 +95,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       suppressHydrationWarning
       className={`${display.variable} ${sans.variable} h-full antialiased`}
     >
-      <body id="top" className="flex min-h-full flex-col bg-ivory pb-[calc(60px+env(safe-area-inset-bottom))] text-ink lg:pb-0">
+      <body
+        id="top"
+        className="flex min-h-full flex-col bg-ivory pb-[calc(60px+env(safe-area-inset-bottom))] text-ink lg:pb-0"
+      >
         <script
           dangerouslySetInnerHTML={{
             __html: `document.documentElement.classList.add('js')`,
@@ -104,16 +109,19 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
         />
         <CartProvider>
-          <a href="#main" className="skip-link">
-            Skip to content
-          </a>
-          <SiteHeader />
-          <main id="main" className="flex-1">
-            {children}
-          </main>
-          <SiteFooter />
-          <MobileBottomNav />
-          <CartDrawer />
+          <ChatProvider>
+            <a href="#main" className="skip-link">
+              Skip to content
+            </a>
+            <SiteHeader />
+            <main id="main" className="flex-1">
+              {children}
+            </main>
+            <SiteFooter />
+            <MobileBottomNav />
+            <CartDrawer />
+            <ChatWidget />
+          </ChatProvider>
         </CartProvider>
       </body>
     </html>
