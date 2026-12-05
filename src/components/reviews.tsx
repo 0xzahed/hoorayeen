@@ -1,6 +1,6 @@
 import Image from "next/image";
 import { site } from "@/lib/site";
-import { StarIcon } from "./icons";
+import { BadgeCheck, Quote, Star } from "lucide-react";
 import { Reveal } from "./reveal";
 
 // NOTE: PLACEHOLDER reviews — replace with real customer reviews
@@ -31,9 +31,9 @@ const reviews = [
 
 function Stars() {
   return (
-    <div className="flex gap-0.5 text-gold" aria-label="5 out of 5 stars">
+    <div className="flex gap-0.5 text-gold" role="img" aria-label="5 out of 5 stars">
       {Array.from({ length: 5 }).map((_, i) => (
-        <StarIcon key={i} className="size-3" />
+        <Star key={i} className="size-3.5" fill="currentColor" strokeWidth={0} />
       ))}
     </div>
   );
@@ -44,7 +44,7 @@ export function Reviews() {
     <section
       id="reviews"
       aria-labelledby="reviews-title"
-      className="scroll-mt-28 bg-cream py-10 md:py-14"
+      className="scroll-mt-24 bg-cream py-10 md:py-14"
     >
       <div className="container-luxe">
         <Reveal className="flex items-end justify-between gap-4">
@@ -67,25 +67,43 @@ export function Reviews() {
           </div>
         </Reveal>
 
-        <div className="-mx-6 mt-6 flex snap-x snap-mandatory scroll-px-6 gap-4 overflow-x-auto px-6 pb-2 [scrollbar-width:none] md:mx-0 md:mt-8 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:px-0 [&::-webkit-scrollbar]:hidden">
+        <div className="-mx-6 mt-6 flex snap-x snap-mandatory scroll-px-6 gap-3 overflow-x-auto px-6 pb-4 pt-1 [scrollbar-width:none] md:mx-0 md:mt-8 md:grid md:grid-cols-3 md:gap-6 md:overflow-visible md:p-0 [&::-webkit-scrollbar]:hidden">
           {reviews.map((r, i) => (
-            <Reveal key={i} delay={i * 100} className="w-[82%] min-w-0 shrink-0 snap-start md:w-auto">
-              <figure className="flex h-full flex-col rounded-xl bg-ivory p-5 shadow-[0_30px_60px_-50px_rgba(42,33,30,0.6)] md:p-7">
-                <Stars />
-                <blockquote className="mt-4 flex-1 font-display text-[1.1rem] leading-snug text-ink md:text-[1.3rem]">
-                  “{r.text}”
+            <Reveal key={i} delay={i * 100} className="w-[85%] min-w-0 shrink-0 snap-start sm:w-[60%] md:w-auto">
+              <figure className="relative flex h-full flex-col rounded-xl bg-ivory p-4 ring-1 ring-ink/[0.06] shadow-[0_8px_24px_-16px_rgba(42,33,30,0.35)] md:p-6">
+                <Quote
+                  aria-hidden="true"
+                  className="absolute right-4 top-4 size-7 text-gold/25 md:size-8"
+                  fill="currentColor"
+                  strokeWidth={0}
+                />
+                <div className="flex items-center gap-3">
+                  <span className="grid size-10 shrink-0 place-items-center rounded-full bg-wine font-display text-lg text-ivory">
+                    {r.name.charAt(0)}
+                  </span>
+                  <div className="min-w-0">
+                    <p className="truncate text-[14px] font-semibold text-ink">{r.name}</p>
+                    <p className="flex items-center gap-1 text-[11px] text-muted">
+                      <BadgeCheck className="size-3.5 text-wine" />
+                      Verified buyer · {r.city}
+                    </p>
+                  </div>
+                </div>
+
+                <div className="mt-4">
+                  <Stars />
+                </div>
+                <blockquote className="mt-2 flex-1 text-[14px] leading-relaxed text-ink/80">
+                  {r.text}
                 </blockquote>
-                <figcaption className="mt-6 flex items-center gap-4 border-t border-ink/10 pt-5">
-                  <div className="arch-small relative h-14 w-11 shrink-0 overflow-hidden bg-sand">
+
+                <figcaption className="mt-4 flex items-center gap-3 rounded-lg bg-cream p-2">
+                  <div className="relative size-11 shrink-0 overflow-hidden rounded-md bg-sand">
                     <Image src={r.image} alt="" fill sizes="44px" className="object-cover object-top" />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[13px] font-medium text-ink">
-                      {r.name} <span className="font-normal text-muted">· {r.city}</span>
-                    </p>
-                    <p className="truncate text-[10px] uppercase tracking-[0.14em] text-wine/80">
-                      Bought: {r.product}
-                    </p>
+                    <p className="text-[10px] uppercase tracking-[0.12em] text-muted">Purchased</p>
+                    <p className="truncate text-[13px] font-medium text-ink">{r.product}</p>
                   </div>
                 </figcaption>
               </figure>
