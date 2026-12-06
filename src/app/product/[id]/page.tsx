@@ -6,6 +6,7 @@ import { ProductDetail } from "@/components/product-detail";
 import { ProductRow } from "@/components/product-row";
 import { RecentlyViewed, TrackView } from "@/components/recently-viewed";
 import {
+  formatPrice,
   getProduct,
   productCopy,
   shopHref,
@@ -27,7 +28,19 @@ export async function generateMetadata({
     title: product.name,
     description: productCopy(product).description,
     alternates: { canonical: `/product/${product.id}` },
-    openGraph: { images: [product.colours[0].image] },
+    // Preview images come from ./opengraph-image.tsx and ./twitter-image.tsx.
+    openGraph: {
+      type: "website",
+      siteName: "Hoorayeen",
+      url: `/product/${product.id}`,
+      title: `${product.name} · ${formatPrice(product.price)}`,
+      description: productCopy(product).description,
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: `${product.name} · ${formatPrice(product.price)}`,
+      description: productCopy(product).description,
+    },
   };
 }
 
